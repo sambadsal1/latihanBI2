@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Bahasa Indonesia Kelas 5 - Buku Jendela Dunia</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            position: relative;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 15px;
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        .info-item {
+            margin: 5px 10px;
+        }
+        
+        .timer {
+            background-color: #ff7675;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .options {
+            margin-left: 20px;
+        }
+        
+        .option {
+            margin: 10px 0;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .option input {
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-submit {
+            background-color: #27ae60;
+        }
+        
+        .btn-submit:hover {
+            background-color: #219653;
+        }
+        
+        .btn-reset {
+            background-color: #e74c3c;
+            margin-left: 10px;
+        }
+        
+        .btn-reset:hover {
+            background-color: #c0392b;
+        }
+        
+        .result {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
+        
+        .score {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #2c3e50;
+        }
+        
+        .score-value {
+            font-size: 48px;
+            color: #27ae60;
+        }
+        
+        .feedback {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 5px;
+            background-color: #f8f9fa;
+        }
+        
+        .correct {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .incorrect {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .answer-review {
+            margin-top: 30px;
+            text-align: left;
+        }
+        
+        .review-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: #f8f9fa;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eaeaea;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .quiz-info {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            .btn-reset {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Kuis Bahasa Indonesia Kelas 5</h1>
+            <h2>Bab 2: Buku Jendela Dunia</h2>
+            
+            <div class="quiz-info">
+                <div class="info-item">Kurikulum: <strong>Merdeka</strong></div>
+                <div class="info-item">Jumlah Soal: <strong>20</strong></div>
+                <div class="info-item">Waktu: <strong>60 menit</strong></div>
+                <div class="info-item timer">Sisa Waktu: <span id="timer">60:00</span></div>
+            </div>
+        </header>
+        
+        <form id="quiz-form">
+            <!-- Soal 1 -->
+            <div class="question">
+                <div class="question-number">1. Tema dari cerita "Kancil dan Buaya" adalah ...</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q1" value="A"> A. Kecerdikan</label>
+                    <label class="option"><input type="radio" name="q1" value="B"> B. Persahabatan</label>
+                    <label class="option"><input type="radio" name="q1" value="C"> C. Kejujuran</label>
+                    <label class="option"><input type="radio" name="q1" value="D"> D. Kesabaran</label>
+                </div>
+            </div>
+            
+            <!-- Soal 2 -->
+            <div class="question">
+                <div class="question-number">2. Sifat tokoh Kancil dalam cerita di atas adalah ...</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q2" value="A"> A. Licik dan cerdik</label>
+                    <label class="option"><input type="radio" name="q2" value="B"> B. Baik hati dan jujur</label>
+                    <label class="option"><input type="radio" name="q2" value="C"> C. Pemberani dan kuat</label>
+                    <label class="option"><input type="radio" name="q2" value="D"> D. Sabar dan rendah hati</label>
+                </div>
+            </div>
+            
+            <!-- Soal 3 -->
+            <div class="question">
+                <div class="question-number">3. Latar tempat cerita di atas adalah ...</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q3" value="A"> A. Hutan</label>
+                    <label class="option"><input type="radio" name="q3" value="B"> B. Sungai</label>
+                    <label class="option"><input type="radio" name="q3" value="C"> C. Laut</label>
+                    <label class="option"><input type="radio" name="q3" value="D"> D. Danau</label>
+                </div>
+            </div>
+            
+            <!-- Soal 4 -->
+            <div class="question">
+                <div class="question-number">4. Amanat yang dapat diambil dari cerita di atas adalah ...</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q4" value="A"> A. Jangan mudah percaya pada janji manis</label>
+                    <label class="option"><input type="radio" name="q4" value="B"> B. Kita harus saling membantu</label>
+                    <label class="option"><input type="radio" name="q4" value="C"> C. Jangan menipu orang lain</label>
+                    <label class="option"><input type="radio" name="q4" value="D"> D. Berbuat baiklah kepada semua makhluk</label>
+                </div>
+            </div>
+            
+            <!-- Soal 5 -->
+            <div class="question">
+                <div class="question-number">5. Berikut ini yang termasuk unsur intrinsik adalah ...</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q5" value="A"> A. Tema</label>
+                    <label class="option"><input type="radio" name="q5" value="B"> B. Penulis</label>
+                    <label class="option"><input type="radio" name="q5" value="C"> C. Tahun terbit</label>
+                    <label class="option"><input type="radio" name="q5" value="D"> D. Penerbit</label>
+                </div>
+            </div>
+            
+            <!-- Soal 6 -->
+            <div class="question">
+                <div class="question-number">6. "Dia adalah bintang kelas di sekolahnya." Majas yang digunakan dalam kalimat di atas adalah ...</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q6" value="A"> A. Metafora</label>
+                    <label class="option"><input type="radio" name="q6" value="B"> B. Hiperbola</label>
+                    <label class="option"><input type="radio" name="q6" value="C"> C. Personifikasi</label>
+                    <label class="option"><input type="radio" name="q6" value="D"> D. Alegori</label>
+                </div>
+            </div>
+            
+            <!-- Soal 7 -->
+            <div class="question">
+                <div class="question-number">7. "Angin berbisik melalui dedaunan." Majas yang digunakan dalam kalimat di atas adalah ...</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q7" value="A"> A. Metafora</label>
+                    <label class="option"><input type="radio" name="q7" value="B"> B. Hiperbola</label>
+                    <label class="option"><input type="radio" name="q7" value="C"> C. Personifikasi</label>
+                    <label class="option"><input type="radio" name="q7" value="D"> D. Alegori</label>
+                </div>
+            </div>
+            
+            <!-- Soal 8 -->
+            <div class="question">
+                <div class="question-number">8. "Suaranya menggelegar membelah angkasa." Majas yang digunakan dalam kalimat di atas adalah ...</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q8" value="A"> A. Metafora</label>
+                    <label class="option"><input type="radio" name="q8" value="B"> B. Hiperbola</label>
+                    <label class="option"><input type="radio" name="q8" value="C"> C. Personifikasi</label>
+                    <label class="option"><input type="radio" name="q8" value="D"> D. Alegori</label>
+                </div>
+            </div>
+            
+            <!-- Soal 9 -->
+            <div class="question">
+                <div class="question-number">9. Perhatikan kalimat berikut!<br>
+                    1. Hatiku hancur mendengar kabar itu.<br>
+                    2. Mobil itu melaju dengan kecepatan suara.<br>
+                    3. Ombak mengamuk menghantam pantai.<br>
+                    4. Dia adalah singa di arena pertandingan.<br>
+                    Kalimat yang menggunakan majas metafora ditunjukkan oleh nomor ...</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q9" value="A"> A. 1 dan 2</label>
+                    <label class="option"><input type="radio" name="q9" value="B"> B. 2 dan 3</label>
+                    <label class="option"><input type="radio" name="q9" value="C"> C. 3 dan 4</label>
+                    <label class="option"><input type="radio" name="q9" value="D"> D. 1 dan 4</label>
+                </div>
+            </div>
+            
+            <!-- Soal 10 -->
+            <div class="question">
+                <div class="question-number">10. "Saya akan pergi ke perpustakaan," kata Rina. Kalimat tidak langsung dari kalimat di atas adalah ...</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q10" value="A"> A. Rina mengatakan bahwa saya akan pergi ke perpustakaan.</label>
+                    <label class="option"><input type="radio" name="q10" value="B"> B. Rina mengatakan bahwa dia akan pergi ke perpustakaan.</label>
+                    <label class="option"><input type="radio" name="q10" value="C"> C. Rina mengatakan, "Saya akan pergi ke perpustakaan."</label>
+                    <label class="option"><input type="radio" name="q10" value="D"> D. Rina mengatakan, "Dia akan pergi ke perpustakaan."</label>
+                </div>
+            </div>
+            
+            <!-- Soal 11 -->
+            <div class="question">
+                <div class="question-number">11. Ibu berkata, "Jangan lupa belajar untuk ujian besok." Kalimat tidak langsung dari kalimat di atas adalah ...</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q11" value="A"> A. Ibu berkata bahwa jangan lupa belajar untuk ujian besok.</label>
+                    <label class="option"><input type="radio" name="q11" value="B"> B. Ibu mengatakan agar tidak lupa belajar untuk ujian besok.</label>
+                    <label class="option"><input type="radio" name="q11" value="C"> C. Ibu mengatakan, "Jangan lupa belajar untuk ujian besok."</label>
+                    <label class="option"><input type="radio" name="q11" value="D"> D. Ibu berkata bahwa saya tidak lupa belajar untuk ujian besok.</label>
+                </div>
+            </div>
+            
+            <!-- Soal 12 -->
+            <div class="question">
+                <div class="question-number">12. Perhatikan kalimat berikut!<br>
+                    1. "Jangan bermain di jalan raya," kata ibu.<br>
+                    2. "Aku akan membantumu," janji Dito.<br>
+                    3. Ibu menyuruhku untuk membersihkan kamar.<br>
+                    4. Ayah memintaku untuk membeli koran.<br>
+                    Kalimat langsung untuk memberikan perintah ditunjukkan oleh nomor ...</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q12" value="A"> A. 1</label>
+                    <label class="option"><input type="radio" name="q12" value="B"> B. 2</label>
+                    <label class="option"><input type="radio" name="q12" value="C"> C. 3</label>
+                    <label class="option"><input type="radio" name="q12" value="D"> D. 4</label>
+                </div>
+            </div>
+            
+            <!-- Soal 13 -->
+            <div class="question">
+                <div class="question-number">13. Teks fiksi biasanya terdapat dalam buku ...</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q13" value="A"> A. ilmiah</label>
+                    <label class="option"><input type="radio" name="q13" value="B"> B. cerpen</label>
+                    <label class="option"><input type="radio" name="q13" value="C"> C. kamus</label>
+                    <label class="option"><input type="radio" name="q13" value="D"> D. ensiklopedia</label>
+                </div>
+            </div>
+            
+            <!-- Soal 14 -->
+            <div class="question">
+                <div class="question-number">14. Buku nonfiksi yang berisi kumpulan kata beserta artinya adalah ...</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q14" value="A"> A. Novel</label>
+                    <label class="option"><input type="radio" name="q14" value="B"> B. Kamus</label>
+                    <label class="option"><input type="radio" name="q14" value="C"> C. Ensiklopedia</label>
+                    <label class="option"><input type="radio" name="q14" value="D"> D. Biografi</label>
+                </div>
+            </div>
+            
+            <!-- Soal 15 -->
+            <div class="question">
+                <div class="question-number">15. Langkah pertama dalam proses membuat buku adalah ...</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q15" value="A"> A. Menulis naskah</label>
+                    <label class="option"><input type="radio" name="q15" value="B"> B. Mencari ide</label>
+                    <label class="option"><input type="radio" name="q15" value="C"> C. Mencari penerbit</label>
+                    <label class="option"><input type="radio" name="q15" value="D"> D. Membuat ilustrasi</label>
+                </div>
+            </div>
+            
+            <!-- Soal 16 -->
+            <div class="question">
+                <div class="question-number">16. Setelah naskah selesai ditulis, langkah selanjutnya adalah ...</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q16" value="A"> A. Naskah diedit oleh editor</label>
+                    <label class="option"><input type="radio" name="q16" value="B"> B. Naskah dicetak</label>
+                    <label class="option"><input type="radio" name="q16" value="C"> C. Naskah didistribusikan</label>
+                    <label class="option"><input type="radio" name="q16" value="D"> D. Naskah dijual</label>
+                </div>
+            </div>
+            
+            <!-- Soal 17 -->
+            <div class="question">
+                <div class="question-number">17. Bagian buku yang berisi daftar topik dan halaman disebut ...</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q17" value="A"> A. judul</label>
+                    <label class="option"><input type="radio" name="q17" value="B"> B. daftar isi</label>
+                    <label class="option"><input type="radio" name="q17" value="C"> C. ilustrasi</label>
+                    <label class="option"><input type="radio" name="q17" value="D"> D. punggung buku</label>
+                </div>
+            </div>
+            
+            <!-- Soal 18 -->
+            <div class="question">
+                <div class="question-number">18. Perhatikan teks berikut!<br>
+                    1. Pada suatu hari, ada seekor kelinci yang sombong. Ia menantang kura-kura untuk lomba lari. Kura-kura menerima tantangan itu. Kelinci yang cepat akhirnya tertidur di tengah jalan, sementara kura-kura berjalan terus dan memenangkan lomba.<br>
+                    2. Thomas Alva Edison adalah penemu bola lampu. Ia lahir pada tanggal 11 Februari 1847 di Ohio, Amerika Serikat. Edison telah memegang lebih dari 1.000 paten atas penemuannya.<br>
+                    3. Di sebuah kerajaan, hiduplah seorang putri yang sangat cantik. Namun, ia dikutuk menjadi tidur panjang setelah tertusuk jarum. Seorang pangeran datang dan membangunkan sang putri dengan ciuman cinta sejati.<br>
+                    4. Gunung Merapi adalah gunung berapi yang terletak di Jawa Tengah. Gunung ini sering meletus dan menyebabkan bencana. Letusan terbesarnya terjadi pada tahun 2010.<br>
+                    Teks nonfiksi ditunjukkan oleh nomor ...</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q18" value="A"> A. 1 dan 3</label>
+                    <label class="option"><input type="radio" name="q18" value="B"> B. 2 dan 4</label>
+                    <label class="option"><input type="radio" name="q18" value="C"> C. 1 dan 2</label>
+                    <label class="option"><input type="radio" name="q18" value="D"> D. 3 dan 4</label>
+                </div>
+            </div>
+            
+            <!-- Soal 19 -->
+            <div class="question">
+                <div class="question-number">19. Urutan yang benar dalam menulis teks nonfiksi adalah ...</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q19" value="A"> A. Menggali ide - Membuat kerangka - Menulis teks - Merevisi</label>
+                    <label class="option"><input type="radio" name="q19" value="B"> B. Merevisi - Menulis teks - Membuat kerangka - Menggali ide</label>
+                    <label class="option"><input type="radio" name="q19" value="C"> C. Menulis teks - Merevisi - Menggali ide - Membuat kerangka</label>
+                    <label class="option"><input type="radio" name="q19" value="D"> D. Membuat kerangka - Menggali ide - Menulis teks - Merevisi</label>
+                </div>
+            </div>
+            
+            <!-- Soal 20 -->
+            <div class="question">
+                <div class="question-number">20. Kakaknya menjadi tulang punggung keluarga sejak orang tua mereka meninggal. Arti dari tulang punggung dalam kalimat di atas adalah ...</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q20" value="A"> A. Tulang belakang</label>
+                    <label class="option"><input type="radio" name="q20" value="B"> B. Penopang hidup</label>
+                    <label class="option"><input type="radio" name="q20" value="C"> C. Orang yang kuat</label>
+                    <label class="option"><input type="radio" name="q20" value="D"> D. Pekerja keras</label>
+                </div>
+            </div>
+            
+            <button type="button" id="submit-btn" class="btn btn-submit">Kirim Jawaban</button>
+            <button type="reset" class="btn btn-reset">Reset Jawaban</button>
+        </form>
+        
+        <div class="result" id="result">
+            <h2>Hasil Kuis</h2>
+            <div class="score">Nilai Anda: <span class="score-value" id="score-value">0</span></div>
+            
+            <div class="feedback" id="feedback"></div>
+            
+            <div class="answer-review" id="answer-review"></div>
+            
+            <button type="button" id="restart-btn" class="btn">Kerjakan Lagi</button>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2023 Kuis Bahasa Indonesia Kelas 5 - Bab 2: Buku Jendela Dunia</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const quizForm = document.getElementById('quiz-form');
+            const resultDiv = document.getElementById('result');
+            const scoreValue = document.getElementById('score-value');
+            const feedbackDiv = document.getElementById('feedback');
+            const answerReviewDiv = document.getElementById('answer-review');
+            const submitBtn = document.getElementById('submit-btn');
+            const restartBtn = document.getElementById('restart-btn');
+            const timerSpan = document.getElementById('timer');
+            
+            // Kunci jawaban
+            const correctAnswers = {
+                q1: 'A',
+                q2: 'A',
+                q3: 'B',
+                q4: 'A',
+                q5: 'A',
+                q6: 'A',
+                q7: 'C',
+                q8: 'B',
+                q9: 'D',
+                q10: 'B',
+                q11: 'B',
+                q12: 'A',
+                q13: 'B',
+                q14: 'B',
+                q15: 'B',
+                q16: 'A',
+                q17: 'B',
+                q18: 'B',
+                q19: 'A',
+                q20: 'B'
+            };
+            
+            // Timer 60 menit
+            let timeLeft = 60 * 60; // 60 menit dalam detik
+            let timerInterval;
+            
+            function startTimer() {
+                clearInterval(timerInterval);
+                timerInterval = setInterval(function() {
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        submitQuiz();
+                    } else {
+                        timeLeft--;
+                        updateTimerDisplay();
+                    }
+                }, 1000);
+            }
+            
+            function updateTimerDisplay() {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timerSpan.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                // Ubah warna menjadi merah saat waktu kurang dari 5 menit
+                if (minutes < 5) {
+                    timerSpan.parentElement.style.backgroundColor = '#ff6b6b';
+                }
+            }
+            
+            function submitQuiz() {
+                clearInterval(timerInterval);
+                
+                let score = 0;
+                let userAnswers = {};
+                let reviewHTML = '<h3>Ulasan Jawaban:</h3>';
+                
+                // Periksa setiap soal
+                for (let i = 1; i <= 20; i++) {
+                    const questionName = 'q' + i;
+                    const selectedOption = document.querySelector(`input[name=${questionName}]:checked`);
+                    
+                    if (selectedOption) {
+                        userAnswers[questionName] = selectedOption.value;
+                        
+                        if (selectedOption.value === correctAnswers[questionName]) {
+                            score += 5; // Setiap soal bernilai 5 poin
+                            reviewHTML += `
+                                <div class="review-item">
+                                    <p><strong>Soal ${i}:</strong> <span class="correct">Benar</span></p>
+                                    <p>Jawaban Anda: ${selectedOption.value}. ${getOptionText(questionName, selectedOption.value)}</p>
+                                </div>
+                            `;
+                        } else {
+                            reviewHTML += `
+                                <div class="review-item">
+                                    <p><strong>Soal ${i}:</strong> <span class="incorrect">Salah</span></p>
+                                    <p>Jawaban Anda: ${selectedOption.value}. ${getOptionText(questionName, selectedOption.value)}</p>
+                                    <p>Jawaban yang benar: ${correctAnswers[questionName]}. ${getOptionText(questionName, correctAnswers[questionName])}</p>
+                                </div>
+                            `;
+                        }
+                    } else {
+                        userAnswers[questionName] = null;
+                        reviewHTML += `
+                            <div class="review-item">
+                                <p><strong>Soal ${i}:</strong> <span class="incorrect">Tidak dijawab</span></p>
+                                <p>Jawaban yang benar: ${correctAnswers[questionName]}. ${getOptionText(questionName, correctAnswers[questionName])}</p>
+                            </div>
+                        `;
+                    }
+                }
+                
+                // Tampilkan hasil
+                scoreValue.textContent = score;
+                answerReviewDiv.innerHTML = reviewHTML;
+                
+                // Berikan feedback berdasarkan nilai
+                if (score >= 85) {
+                    feedbackDiv.innerHTML = '<p class="correct">Selamat! Nilai Anda sangat bagus. Pertahankan ya!</p>';
+                } else if (score >= 70) {
+                    feedbackDiv.innerHTML = '<p class="correct">Bagus! Nilai Anda sudah baik, tapi masih bisa ditingkatkan lagi.</p>';
+                } else if (score >= 60) {
+                    feedbackDiv.innerHTML = '<p class="incorrect">Cukup. Anda perlu belajar lebih giat lagi.</p>';
+                } else {
+                    feedbackDiv.innerHTML = '<p class="incorrect">Nilai Anda kurang. Silakan pelajari lagi materinya dan coba lagi.</p>';
+                }
+                
+                // Sembunyikan form dan tampilkan hasil
+                quizForm.style.display = 'none';
+                resultDiv.style.display = 'block';
+            }
+            
+            function getOptionText(questionName, optionValue) {
+                // Mendapatkan teks opsi berdasarkan nilai
+                const options = document.querySelectorAll(`input[name=${questionName}]`);
+                for (let option of options) {
+                    if (option.value === optionValue) {
+                        return option.parentElement.textContent.trim().substring(3); // Menghapus "A. ", "B. ", dll.
+                    }
+                }
+                return '';
+            }
+            
+            function restartQuiz() {
+                // Reset form
+                quizForm.reset();
+                
+                // Sembunyikan hasil dan tampilkan form
+                resultDiv.style.display = 'none';
+                quizForm.style.display = 'block';
+                
+                // Reset timer
+                timeLeft = 60 * 60;
+                updateTimerDisplay();
+                startTimer();
+            }
+            
+            // Event listeners
+            submitBtn.addEventListener('click', submitQuiz);
+            restartBtn.addEventListener('click', restartQuiz);
+            
+            // Mulai timer saat halaman dimuat
+            updateTimerDisplay();
+            startTimer();
+        });
+    </script>
+</body>
+</html>
